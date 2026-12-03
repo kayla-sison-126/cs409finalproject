@@ -13,7 +13,7 @@ export default function LikeUnliked() {
         stroke-width="2.53714"
         stroke-linecap="round"
         stroke-linejoin="round"
-        stroke="#1E1E1E"
+        stroke="#4F372B"
       />
     </svg>
   );

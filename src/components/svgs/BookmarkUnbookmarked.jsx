@@ -12,7 +12,7 @@ export default function BookmarkUnbookmarked() {
         stroke-width="2.75"
         stroke-linecap="round"
         stroke-linejoin="round"
-        stroke="#1E1E1E"
+        stroke="#4F372B"
       />
     </svg>
   );

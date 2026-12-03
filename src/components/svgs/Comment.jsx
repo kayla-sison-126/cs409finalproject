@@ -12,7 +12,7 @@ export default function Comment() {
         stroke-width="2.52273"
         stroke-linecap="round"
         stroke-linejoin="round"
-        stroke="#1E1E1E"
+        stroke="#4F372B"
       />
     </svg>
   );

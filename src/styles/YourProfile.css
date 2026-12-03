@@ -1,0 +1,70 @@
+.yourprofile-content {
+    display: flex;
+    margin: 0% 5%;
+}
+
+.yourprofile-content-right {
+    width: 75%;
+}
+
+.yourprofile-content-left {
+    width: 25%;
+    min-width: 25%;
+}
+
+.profile-card {
+    padding: 16px 30px;
+    background-color: #F3D4CD;
+    border: 4px solid #D7B3B4;
+    border-radius: 10px;
+    min-height: 60%;
+}
+
+.profile-card-photo {
+    margin-top: -45px;
+}
+
+.profile-card-handle {
+    font-size: 24px;
+    overflow-wrap: break-word;
+    margin-top: 15px;
+}
+
+.profile-card-name {
+    font-size: 14px;
+    font-weight: bold;
+    text-align: left;
+    margin-top: 20px;
+}
+
+.profile-card-bio {
+    font-size: 10px;
+    line-height: 16px;
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.profile-counts {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    flex-wrap: wrap;
+}
+
+.profile-card-friends, 
+.profile-card-products {
+    font-size: 12px;
+    font-weight: bold;
+    line-height: 16px;
+    border-radius: 6px;
+}
+
+.profile-card-wishlist {
+    font-size: 12px;
+    font-weight: bold;
+    line-height: 16px;
+    padding: 8px 0px;
+    margin: 20px 0px;
+    border-radius: 6px;
+    background-color: #D7B3B4;
+}
