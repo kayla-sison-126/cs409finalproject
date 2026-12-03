@@ -1,0 +1,49 @@
+.feed-content {
+  margin: 2% 5%;
+}
+
+.yourfeed-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.yourfeed-title {
+  display: flex;
+  color: #f8efe6;
+  text-shadow: 2px 4px 6px rgba(0, 0, 0, 0.35);
+  margin-bottom: 8px;
+}
+
+#yourfeed-your {
+  font-weight: bold;
+}
+
+#yourfeed-feed {
+  font-style: oblique;
+}
+
+.filter-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 4px;
+  background-color: #4f372b;
+  border: 3px solid #754c5b;
+  border-radius: 8px;
+  width: 82px;
+}
+
+.filter-btn-text {
+  color: #f8efe6;
+  font-size: 14px;
+}
+
+.yourfeed-body {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0px 16px;
+}
