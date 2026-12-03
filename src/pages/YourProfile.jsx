@@ -22,15 +22,22 @@ export default function YourProfile() {
               consectetur adipiscing elit voluptatum elit et deleniti
             </p>
             <div className="profile-counts">
-              <p className="profile-card-friends">## <br /> Friends</p>
-              <p className="profile-card-products">## <br /> Products</p>
+              <p className="profile-card-friends">
+                ## <br /> Friends
+              </p>
+              <p className="profile-card-products">
+                ## <br /> Products
+              </p>
             </div>
             <p className="profile-card-wishlist">View Your Wish List</p>
           </div>
         </div>
 
         <div className="yourprofile-content-right">
-          <p>your updates</p>
+          <div className="yourprofile-header">
+            <p id="yourupdates-your">your&nbsp;</p>
+            <p id="yourupdates-updates">updates</p>
+          </div>
           <div className="your-posts">
             <div className="post">
               <div className="post-left">
