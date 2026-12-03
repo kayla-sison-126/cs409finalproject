@@ -1,9 +1,5 @@
 import ProfilePhotoDefaultLg from "../components/svgs/ProfilePhotoDefaultLg.jsx";
-import ProfilePhotoDefaultSm from "../components/svgs/ProfilePhotoDefaultSm.jsx";
-import LikeUnliked from "../components/svgs/LikeUnliked.jsx";
-import Comment from "../components/svgs/Comment.jsx";
-import BookmarkUnbookmarked from "../components/svgs/BookmarkUnbookmarked.jsx";
-import SampleImg from "../assets/sampleImg.jpg";
+import Post from "../components/Post";
 import "../styles/YourProfile.css";
 
 export default function YourProfile() {
@@ -39,35 +35,10 @@ export default function YourProfile() {
             <p id="yourupdates-updates">updates</p>
           </div>
           <div className="your-posts">
-            <div className="post">
-              <div className="post-left">
-                <div className="post-header">
-                  <ProfilePhotoDefaultSm />
-                  <p>@loremipsum</p>
-                </div>
-                <div className="post-body">
-                  <p>Name added a new product to their shelf!</p>
-                  <p>Stila Stay All Day® Waterproof Liquid Eye Liner</p>
-                  <p>Shade: intense black (jet black)</p>
-                </div>
-                <div className="post-footer">
-                  <div className="likes">
-                    <LikeUnliked />
-                    <p>4</p>
-                  </div>
-                  <div className="comments">
-                    <Comment />
-                    <p>2</p>
-                  </div>
-                </div>
-              </div>
-              <div className="post-right">
-                <div className="product-img">
-                  <img src={SampleImg} style={{ width: "175px" }} />
-                </div>
-                <BookmarkUnbookmarked />
-              </div>
-            </div>
+            {/* temp */}
+            <Post /> 
+            <Post />
+            <Post />
           </div>
         </div>
       </div>
