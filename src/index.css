@@ -1,12 +1,12 @@
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
+  --text: #4F372B;
+  --text-h: #4F372B;
+  --bg: #8E5D72;
+  /* --border: #e5e4e7; */
   --code-bg: #f4f3ec;
-  --accent: #aa3bff;
+  --accent: #974E6D;
   --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
+  --accent-border: #974E6D;
   --social-bg: rgba(244, 243, 236, 0.5);
   --shadow:
     rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
@@ -52,6 +52,7 @@
 
 body {
   margin: 0;
+  font-family: "Instrument Sans", sans-serif;
 }
 
 #root {
