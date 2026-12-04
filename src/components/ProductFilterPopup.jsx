@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import "./ProductFilterPopup.css";
+import "../styles/ProductFilterPopup.css";
 
 function ProductFilterPopup({
   title,

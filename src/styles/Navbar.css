@@ -1,0 +1,65 @@
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 56px;
+  background-color: #6e4f5c;
+}
+
+.navbar-logo {
+  font-family: "Chonburi", Georgia, serif; /* swap for your logo font */
+  font-size: 32px;
+  color: #f8d9d9;
+  text-decoration: none;
+  text-shadow: 2px 3px 4px rgba(0, 0, 0, 0.35);
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-left: auto;
+  margin-right: 52px;
+}
+
+.navbar-link {
+  display: flex;
+  padding: 8px 28px;
+  font-size: 14px;
+  color: #3a2a20;
+  text-decoration: none;
+  background-color: #f9e6e6;
+  border: 2px solid #f9e6e6;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+.navbar-link-your {
+  font-weight: bold;
+}
+
+.navbar-link-label {
+  font-style: oblique;
+}
+
+/* active page: same dark brown as the filter button */
+.navbar-link-active {
+  color: #f8efe6;
+  background-color: #4f372b;
+  border-color: #754c5b;
+}
+
+.navbar-link:focus-visible,
+.navbar-avatar:focus-visible {
+  outline: 3px solid #f8efe6;
+  outline-offset: 2px;
+}
+
+.navbar-avatar {
+  display: flex;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+}
