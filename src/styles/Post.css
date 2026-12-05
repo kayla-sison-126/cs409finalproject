@@ -35,6 +35,8 @@
 
 .post-right {
     height: 100%;
+    text-align: right;
+    line-height: 40px;
 }
 
 .post-product-name {
