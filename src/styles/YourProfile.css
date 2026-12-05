@@ -77,7 +77,8 @@
   border-radius: 6px;
 }
 
-.profile-card-wishlist {
+.profile-card-wishlist,
+.profile-card-logout {
   font-size: 12px;
   font-weight: bold;
   line-height: 16px;
