@@ -2,7 +2,7 @@ var express = require('express'),
     router = express.Router(),
     mongoose = require('mongoose');
 
-require('dotenv').config();
+require('dotenv').config({ path: '../.env' });
 
 var app = express();
 var port = process.env.PORT || 4000;
