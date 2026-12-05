@@ -1,11 +1,19 @@
+
 import { useState } from "react";
 import ProductPopupFlow from "../components/ProductPopupFlow";
+import "../styles/ProductResultsPopup.css";
 
 export default function YourWishlist() {
   const [showPopup, setShowPopup] = useState(false);
+  const [wishlistProducts, setWishlistProducts] = useState([]);
 
-  const handleComplete = (selections) => {
-    console.log("Product filters:", selections);
+  const handleComplete = (result) => {
+    setWishlistProducts((previous) => [
+      ...previous,
+      ...result.products
+    ]);
+
+    console.log("Added to wishlist:", result);
   };
 
   const handleAdd = () => {
@@ -76,11 +84,31 @@ export default function YourWishlist() {
         </button>
       </div>
 
-      {/* Product filter popup */}
+      {/* Products added to wishlist */}
+      <div className="wishlist-added-grid">
+        {wishlistProducts.map((product, index) => (
+          <div
+            className="wishlist-added-card"
+            key={`${product.id}-${index}`}
+          >
+            <div className="wishlist-added-image">
+              <span>product image</span>
+            </div>
+
+            <div className="wishlist-added-info">
+              <strong>{product.name}</strong>
+              <p>Shade: {product.selectedShade}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Product filter and results popup */}
       {showPopup && (
         <ProductPopupFlow
           onClose={handleClose}
           onComplete={handleComplete}
+          destination="wishlist"
         />
       )}
     </div>
