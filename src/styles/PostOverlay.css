@@ -1,0 +1,72 @@
+.postoverlay {
+    position: fixed;
+    z-index: 999999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #403c3ccf;
+    top: 0;
+    left: 0;
+    margin: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.postoverlay-card {
+  position: fixed;
+  z-index: 999999;
+  padding: 32px;
+  padding-top: 16px;
+  margin-bottom: 20px;
+  background-color: #f8efe6;
+  border: 4px solid #f3d4cd;
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+.post-exit {
+    justify-self: end;
+    padding-bottom: 16px;
+}
+
+.post-commentsection {
+    display: flex;
+    flex-direction: column;
+    margin-top: 20px;
+}
+
+.divisor {
+    justify-self: center;
+    align-self: center;
+    margin-bottom: 20px;
+}
+
+.commentsection-header {
+    align-self: flex-start;
+    margin-bottom: 6px;
+}
+
+.type-comment {
+    margin-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: white;
+    border-radius: 18px;
+}
+
+.comment-input {
+    border: 0px;
+    border-radius: 18px;
+    margin: 8px 10px;
+    padding: 8px 10px;
+    width: 90%
+}
+
+.comment-postbtn {
+    text-wrap: nowrap;
+    margin: 8px 12px;
+    margin-right: 16px;
+    color: #974E6D;
+    font-weight: bold;
+}

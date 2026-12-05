@@ -7,6 +7,7 @@ require('dotenv').config({ path: '../.env' });
 var app = express();
 var port = process.env.PORT || 4000;
 
+console.log('URI:', process.env.MONGO_URI);
 mongoose.connect(process.env.MONGODB_URI)
     .then(function () { console.log('MongoDB connected'); })
     .catch(function (err) { console.error('MongoDB connection error:', err.message); });

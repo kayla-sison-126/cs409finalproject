@@ -26,6 +26,7 @@ export default function YourProfile() {
               </p>
             </div>
             <p className="profile-card-wishlist">View Your Wish List</p>
+            <p className="profile-card-logout">Log Out</p>
           </div>
         </div>
 

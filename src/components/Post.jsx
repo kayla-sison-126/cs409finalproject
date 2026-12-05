@@ -1,6 +1,6 @@
-import ProfilePhotoDefaultSm from "./svgs/ProfilePhotoDefaultSm.jsx";
+import ProfilePhotoDefaultMd from "./svgs/ProfilePhotoDefaultMd.jsx";
 import LikeUnliked from "./svgs/LikeUnliked.jsx";
-import Comment from "./svgs/Comment.jsx";
+import CommentIcon from "./svgs/CommentIcon.jsx";
 import BookmarkUnbookmarked from "./svgs/BookmarkUnbookmarked.jsx";
 import SampleImg from "../assets/sampleImg.jpg";
 import "../styles/Post.css";
@@ -10,7 +10,7 @@ export default function Post() {
     <div className="post">
       <div className="post-left">
         <div className="post-header">
-          <ProfilePhotoDefaultSm />
+          <ProfilePhotoDefaultMd />
           <p className="handle-text">@loremipsum</p>
         </div>
         <div className="post-body">
@@ -28,7 +28,7 @@ export default function Post() {
                 <p className="num-likes">4</p>
               </div>
               <div className="post-comments">
-                <Comment />
+                <CommentIcon />
                 <p className="num-comments">2</p>
               </div>
               <BookmarkUnbookmarked />
