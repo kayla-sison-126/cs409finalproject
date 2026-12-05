@@ -7,6 +7,7 @@ import Feed from "./pages/Feed";
 import YourProfile from "./pages/YourProfile";
 import YourShelf from "./pages/YourShelf";
 import YourWishlist from "./pages/YourWishlist";
+import LogIn from "./pages/LogIn";
 import Navbar from "./components/Navbar";
 
 function App() {
@@ -22,6 +23,7 @@ function App() {
           <Route path="/your-shelf" element={<YourShelf />} />
           <Route path="/your-wishlist" element={<YourWishlist />} />
           <Route path="/your-profile" element={<YourProfile />} />
+          <Route path="/login" element={<LogIn />} />
         </Routes>
       </BrowserRouter>
     </>
