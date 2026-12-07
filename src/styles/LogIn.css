@@ -1,0 +1,93 @@
+.login-content {
+    display: flex;
+    flex-direction: column;
+    margin-top: 100px;
+    align-items: center;
+}
+.login-card {
+  padding: 32px;
+  background-color: #f3d4cd;
+  border: 4px solid #d7b3b4;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+.login-header {
+  display: flex;
+  color: #f8efe6;
+  text-shadow: 2px 4px 6px rgba(0, 0, 0, 0.35);
+  margin-bottom: 8px;
+}
+
+#login-log {
+  font-weight: bold;
+}
+
+#login-in {
+  font-style: oblique;
+}
+
+.login-label {
+    align-self: flex-start;
+    font-weight: bold;
+}
+
+.username-input,
+.password-input {
+    border: 0px;
+    border-radius: 18px;
+    padding: 8px 10px;
+    width: 90%;
+    margin-bottom: 20px;
+    background-color: #F8EFE6;
+    width: 300px;
+}
+
+.login-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 4px;
+  margin-top: 20px;
+  background-color: #4f372b;
+  border: 3px solid #754c5b;
+  border-radius: 8px;
+  width: 82px;
+  cursor: pointer; 
+  font-family: inherit;
+}
+
+.login-btn:disabled { 
+  opacity: 0.6; 
+  cursor: not-allowed; 
+}
+
+
+.login-btn-text {
+  color: #f8efe6;
+  font-size: 14px;
+}
+
+.login-signup {
+    display: flex;
+    gap: 4px;
+}
+
+.login-signup-text {
+    font-size: 12px;
+}
+
+.login-signup-link {
+    text-decoration: underline;
+    font-size: 12px;
+    color: inherit;
+}
+
+.login-error { 
+  color: #8b1e3f; 
+  font-size: 12px; 
+  margin-top: 8px; 
+}

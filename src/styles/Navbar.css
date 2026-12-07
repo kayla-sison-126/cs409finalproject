@@ -63,3 +63,10 @@
   border-radius: 50%;
   cursor: pointer;
 }
+
+.navbar-auth {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}

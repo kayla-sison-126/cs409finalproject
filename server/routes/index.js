@@ -3,11 +3,11 @@ module.exports = function (app, router) {
         res.json({ ok: true });
     });
 
-    require('./auth')(router);      // Member 1: auth + users
-    require('./posts')(router);     // Member 2: posts, likes, comments
-    require('./products')(router);  // Member 3: products, shelf, wishlist
+    require('./auth')(router);
+    require('./users')(router);
+    require('./posts')(router);
+    require('./products')(router);
 
-    // Unknown /api routes return JSON 404 (keep this last)
     router.use(function (req, res) {
         res.status(404).json({ error: 'Not found' });
     });
