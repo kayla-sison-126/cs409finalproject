@@ -1,8 +1,45 @@
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../AuthContext";
+import { api } from "../api";
 import ProfilePhotoDefaultLg from "../components/svgs/ProfilePhotoDefaultLg.jsx";
 import Post from "../components/Post";
 import "../styles/YourProfile.css";
 
 export default function YourProfile() {
+  const { user, setUser, logout } = useAuth();
+  const navigate = useNavigate();
+  const [counts, setCounts] = useState({ productCount: 0, friendCount: 0 });
+  const [editing, setEditing] = useState(false);
+  const [name, setName] = useState(user.name);
+  const [bio, setBio] = useState(user.bio);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    api(`/users/${user._id}`)
+      .then(setCounts)
+      .catch(() => {});
+  }, [user._id]);
+
+  const handleSave = async () => {
+    setError("");
+    try {
+      const updated = await api("/users/me", {
+        method: "PUT",
+        body: { name, bio },
+      });
+      setUser(updated);
+      setEditing(false);
+    } catch (err) {
+      setError(err.message);
+    }
+  };
+
+  const handleLogout = () => {
+    logout();
+    navigate("/login");
+  };
+
   return (
     <>
       <div className="yourprofile-content">
@@ -11,7 +48,7 @@ export default function YourProfile() {
             <div className="profile-card-photo">
               <ProfilePhotoDefaultLg />
             </div>
-            <p className="profile-card-handle">@loremipsum</p>
+            <p className="profile-card-handle">@{user.username}</p>
             <p className="profile-card-name">Name Surname</p>
             <p className="profile-card-bio">
               This is a text box for the user's bio. lorem ipsum dolor sit amet
@@ -37,7 +74,7 @@ export default function YourProfile() {
           </div>
           <div className="your-posts">
             {/* temp */}
-            <Post /> 
+            <Post />
             <Post />
             <Post />
           </div>

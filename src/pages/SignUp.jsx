@@ -39,6 +39,19 @@ export default function SignUp() {
             <p id="login-in">up</p>
           </div>
           <form className="login-card" onSubmit={handleSubmit}>
+            <label className="login-label" htmlFor="username">
+              username
+            </label>
+            <input
+              id="username"
+              value={username}
+              className="username-input"
+              type="text"
+              label="Username"
+              placeholder="enter username..."
+              required
+              onChange={(e) => setUsername(e.target.value)}
+            />
             <label className="login-label" htmlFor="email">
               email
             </label>
