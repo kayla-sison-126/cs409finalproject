@@ -24,3 +24,9 @@ dist-ssr
 *.sw?
 
 .env
+
+# jasmitha-branch
+seedUsers.js
+tempAuth.js
+test_users.md
+postApi.js
