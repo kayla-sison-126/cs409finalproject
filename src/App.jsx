@@ -27,8 +27,8 @@ function App() {
             <Route path="/your-shelf" element={<ProtectedRoute><YourShelf /></ProtectedRoute>} />
             <Route path="/your-wishlist" element={<ProtectedRoute><YourWishlist /></ProtectedRoute>} />
             <Route path="/your-profile" element={<ProtectedRoute><YourProfile /></ProtectedRoute>} />
-            <Route path="/login" element={<ProtectedRoute><LogIn /></ProtectedRoute>} />
-            <Route path="/signup" element={<ProtectedRoute><SignUp /></ProtectedRoute>} />
+            <Route path="/login" element={<LogIn />} />
+            <Route path="/signup" element={<SignUp />} />
           </Routes>
         </AuthProvider>
       </BrowserRouter>
