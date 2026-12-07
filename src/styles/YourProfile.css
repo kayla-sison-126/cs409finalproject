@@ -1,12 +1,14 @@
 .yourprofile-content {
   display: flex;
+  justify-content: center;
+  align-self: center;
   margin: 2% 5%;
 }
 
 /* right side ----------------------------------------  */
 .yourprofile-content-right {
-  width: 75%;
-  margin: 0px 50px;
+  width: 70%;
+  margin-left: 50px;
 }
 
 .yourprofile-header {
@@ -26,8 +28,7 @@
 
 /* left side ----------------------------------------  */
 .yourprofile-content-left {
-  width: 25%;
-  min-width: 25%;
+  width: 30%;
   margin-top: 35px;
 }
 
