@@ -49,21 +49,105 @@ export default function YourProfile() {
               <ProfilePhotoDefaultLg />
             </div>
             <p className="profile-card-handle">@{user.username}</p>
-            <p className="profile-card-name">Name Surname</p>
-            <p className="profile-card-bio">
-              This is a text box for the user's bio. lorem ipsum dolor sit amet
-              consectetur adipiscing elit voluptatum elit et deleniti
-            </p>
-            <div className="profile-counts">
-              <p className="profile-card-friends">
-                ## <br /> Friends
-              </p>
-              <p className="profile-card-products">
-                ## <br /> Products
-              </p>
-            </div>
-            <p className="profile-card-wishlist">View Your Wish List</p>
-            <p className="profile-card-logout">Log Out</p>
+
+            {editing ? (
+              <form
+                className="profile-edit-form"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  handleSave();
+                }}
+              >
+                <label className="profile-edit-label" htmlFor="profile-name">
+                  name
+                </label>
+                <input
+                  id="profile-name"
+                  className="profile-edit-input"
+                  value={name}
+                  maxLength={50}
+                  placeholder="your name"
+                  onChange={(e) => setName(e.target.value)}
+                />
+
+                <label className="profile-edit-label" htmlFor="profile-bio">
+                  bio
+                </label>
+                <textarea
+                  id="profile-bio"
+                  className="profile-edit-textarea"
+                  value={bio}
+                  maxLength={300}
+                  rows={5}
+                  placeholder="tell us about yourself..."
+                  onChange={(e) => setBio(e.target.value)}
+                />
+                <p className="profile-edit-count">{bio.length}/300</p>
+
+                {error && (
+                  <p className="profile-edit-error" role="alert">
+                    {error}
+                  </p>
+                )}
+
+                <div className="profile-edit-actions">
+                  <button
+                    type="submit"
+                    className="profile-btn profile-btn-primary"
+                  >
+                    save
+                  </button>
+                  <button
+                    type="button"
+                    className="profile-btn profile-btn-secondary"
+                    onClick={() => {
+                      setEditing(false);
+                      setName(user.name);
+                      setBio(user.bio);
+                      setError("");
+                    }}
+                  >
+                    cancel
+                  </button>
+                </div>
+              </form>
+            ) : (
+              <>
+                <p className="profile-card-name">
+                  {user.name || "Add your name"}
+                </p>
+                <p className="profile-card-bio">{user.bio || "Add a bio"}</p>
+                <div className="profile-counts">
+                  <p className="profile-card-friends">
+                    {counts.friendCount} <br /> Friends
+                  </p>
+                  <p className="profile-card-products">
+                    {counts.productCount} <br /> Products
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  className="profile-btn profile-btn-secondary"
+                  onClick={() => navigate("/your-wishlist")}
+                >
+                  View Your Wish List
+                </button>
+                <button
+                  type="button"
+                  className="profile-btn profile-btn-secondary"
+                  onClick={() => setEditing(true)}
+                >
+                  Edit Profile
+                </button>
+                <button
+                  type="button"
+                  className="profile-btn profile-btn-primary"
+                  onClick={handleLogout}
+                >
+                  Log Out
+                </button>
+              </>
+            )}
           </div>
         </div>
 
