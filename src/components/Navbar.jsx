@@ -17,6 +17,7 @@ export default function Navbar() {
       <Link to={user ? "/feed" : "/login"} className="navbar-logo">
         Beauty Bucket
       </Link>
+      
 
       {!loading && user && (
         <>
