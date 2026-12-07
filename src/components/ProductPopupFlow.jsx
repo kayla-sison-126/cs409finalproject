@@ -1,8 +1,13 @@
 
 import { useState } from "react";
 import ProductFilterPopup from "./ProductFilterPopup";
+import ProductResultsPopup from "./ProductResultsPopup";
 
-function ProductPopupFlow({ onClose, onComplete }) {
+function ProductPopupFlow({
+    onClose,
+    onComplete,
+    destination = "wishlist"
+}) {
     const productTypes = [
         "Blush", "Bronzer", "Eyebrow", "Eyeliner", "Eyeshadow",
         "Foundation", "Lip Liner", "Lipstick", "Mascara", "Nail Polish"
@@ -53,18 +58,16 @@ function ProductPopupFlow({ onClose, onComplete }) {
         setCurrentStep((previousStep) => previousStep - 1);
     };
 
-    const handleDone = () => {
-        const selections = {
-            productTypes: selectedTypes,
-            productCategories: selectedCategories,
-            productTags: selectedTags
-        };
+    const filters = {
+        productTypes: selectedTypes,
+        productCategories: selectedCategories,
+        productTags: selectedTags
+    };
 
+    const handleComplete = (result) => {
         if (onComplete) {
-            onComplete(selections);
+            onComplete(result);
         }
-
-        onClose();
     };
 
     let activePopup;
@@ -94,7 +97,7 @@ function ProductPopupFlow({ onClose, onComplete }) {
                 columns={5}
             />
         );
-    } else {
+    } else if (currentStep === 2) {
         activePopup = (
             <ProductFilterPopup
                 title="product tags"
@@ -103,10 +106,20 @@ function ProductPopupFlow({ onClose, onComplete }) {
                 onSelectionChange={setSelectedTags}
                 onClose={onClose}
                 onBack={handleBack}
-                onNext={handleDone}
+                onNext={handleNext}
                 columns={5}
                 isFinal={true}
                 tagDefinitions={tagDefinitions}
+            />
+        );
+    } else {
+        activePopup = (
+            <ProductResultsPopup
+                filters={filters}
+                onClose={onClose}
+                onBack={handleBack}
+                onComplete={handleComplete}
+                destination={destination}
             />
         );
     }

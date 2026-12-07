@@ -4,6 +4,7 @@ import CommentsPanel from "../components/CommentsPanel";
 import Filter from "../components/svgs/Filter.jsx";
 import { getPosts, toggleLike } from "../postApi";
 import "../styles/Feed.css";
+import PostOverlay from "../components/PostOverlay"
 
 const CATEGORIES = ["eye", "lip", "face", "nails"];
 const TYPES = ["shelf", "wishlist"];
@@ -59,6 +60,7 @@ export default function Feed() {
   return (
     <>
       <div className="feed-content">
+        {/* <PostOverlay /> */}
         <div className="yourfeed-header">
           <div className="yourfeed-title">
             <p id="yourfeed-your">your&nbsp;</p>

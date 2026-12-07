@@ -2,11 +2,14 @@ var express = require('express'),
     router = express.Router(),
     mongoose = require('mongoose');
 
-require('dotenv').config();
+// require('dotenv').config({ path: './.env' });
 
 var app = express();
+const path = require('path');
+require('dotenv').config({ path: path.join(__dirname, '.env') });
 var port = process.env.PORT || 4000;
 
+// console.log('URI:', process.env.MONGO_URI);
 mongoose.connect(process.env.MONGODB_URI)
     .then(function () { console.log('MongoDB connected'); })
     .catch(function (err) { console.error('MongoDB connection error:', err.message); });
