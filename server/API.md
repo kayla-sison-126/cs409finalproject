@@ -12,12 +12,14 @@ Shade object: { name, hex }  (optional)
 POST /api/auth/register   {username, email, password}  -> {token, user}
 POST /api/auth/login      {email, password}            -> {token, user}
 GET  /api/auth/me         (auth)                       -> user
-GET  /api/users?q=        search by username           -> [user]
-GET  /api/users/:id                                    -> {user, productCount, friendCount}
+GET  /api/users?q=        search by username           -> [user]   (public fields: no email, no passwordHash)
+GET  /api/users/:id                                    -> {user, productCount, friendCount}   (same public fields)
 PUT  /api/users/me        (auth) {name, bio}           -> user
 POST   /api/users/:id/friend  (auth)  add friend       -> {ok}
 DELETE /api/users/:id/friend  (auth)  remove friend    -> {ok}
 User never includes passwordHash.
+User objects from /auth/* and PUT /users/me include the owner's email.
+User objects from /users and /users/:id omit email and passwordHash.
 
 ## Posts  (Member 2)
 GET  /api/posts?scope=feed|user&userId=&category=&type=

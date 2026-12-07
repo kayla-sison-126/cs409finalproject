@@ -56,7 +56,15 @@
   border: 3px solid #754c5b;
   border-radius: 8px;
   width: 82px;
+  cursor: pointer; 
+  font-family: inherit;
 }
+
+.login-btn:disabled { 
+  opacity: 0.6; 
+  cursor: not-allowed; 
+}
+
 
 .login-btn-text {
   color: #f8efe6;
@@ -75,4 +83,11 @@
 .login-signup-link {
     text-decoration: underline;
     font-size: 12px;
+    color: inherit;
+}
+
+.login-error { 
+  color: #8b1e3f; 
+  font-size: 12px; 
+  margin-top: 8px; 
 }

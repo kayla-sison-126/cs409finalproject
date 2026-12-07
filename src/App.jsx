@@ -10,23 +10,27 @@ import YourWishlist from "./pages/YourWishlist";
 import LogIn from "./pages/LogIn";
 import SignUp from "./pages/SignUp";
 import Navbar from "./components/Navbar";
+import ProtectedRoute from "./components/ProtectedRoute";
+import { AuthProvider } from "./AuthContext";
 
 function App() {
-  const [count, setCount] = useState(0);
+  // const [count, setCount] = useState(0);
 
   return (
     <>
       <BrowserRouter>
-        <Navbar />
-        <Routes>
-          <Route path="/" element={<Feed />} />
-          <Route path="/feed" element={<Feed />} />
-          <Route path="/your-shelf" element={<YourShelf />} />
-          <Route path="/your-wishlist" element={<YourWishlist />} />
-          <Route path="/your-profile" element={<YourProfile />} />
-          <Route path="/login" element={<LogIn />} />
-          <Route path="/signup" element={<SignUp />} />
-        </Routes>
+        <AuthProvider>
+          <Navbar />
+          <Routes>
+            <Route path="/" element={<ProtectedRoute><Feed /></ProtectedRoute>} />
+            <Route path="/feed" element={<ProtectedRoute><Feed /></ProtectedRoute>} />
+            <Route path="/your-shelf" element={<ProtectedRoute><YourShelf /></ProtectedRoute>} />
+            <Route path="/your-wishlist" element={<ProtectedRoute><YourWishlist /></ProtectedRoute>} />
+            <Route path="/your-profile" element={<ProtectedRoute><YourProfile /></ProtectedRoute>} />
+            <Route path="/login" element={<LogIn />} />
+            <Route path="/signup" element={<SignUp />} />
+          </Routes>
+        </AuthProvider>
       </BrowserRouter>
     </>
   );

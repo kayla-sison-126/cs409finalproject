@@ -1,0 +1,48 @@
+import { createContext, useContext, useEffect, useState } from "react";
+import { api, getToken, setToken } from "./api";
+
+const AuthContext = createContext(null);
+
+export function AuthProvider({ children }) {
+  const [user, setUser] = useState(null);
+  // *if there's a saved token, we're "loading" until /auth/me answers
+  const [loading, setLoading] = useState(!!getToken());
+
+  useEffect(() => {
+    if (!getToken()) return;
+    api("/auth/me")
+      .then(setUser)
+      .catch((err) => {
+        if (err.status === 401) setToken(null); // expired or invalid
+      })
+      .finally(() => setLoading(false));
+  }, []);
+
+  const login = async (email, password) => {
+    const data = await api("/auth/login", { method: "POST", body: { email, password } });
+    setToken(data.token);
+    setUser(data.user);
+  };
+
+  const register = async (username, email, password) => {
+    const data = await api("/auth/register", {
+      method: "POST",
+      body: { username, email, password },
+    });
+    setToken(data.token);
+    setUser(data.user);
+  };
+
+  const logout = () => {
+    setToken(null);
+    setUser(null);
+  };
+
+  return (
+    <AuthContext.Provider value={{ user, setUser, loading, login, register, logout }}>
+      {children}
+    </AuthContext.Provider>
+  );
+}
+
+export const useAuth = () => useContext(AuthContext);

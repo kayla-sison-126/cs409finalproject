@@ -1,6 +1,30 @@
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "../AuthContext";
 import "../styles/LogIn.css";
 
 export default function LogIn() {
+  const { login } = useAuth();
+  const navigate = useNavigate();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError("");
+    setSubmitting(true);
+    try {
+      await login(email, password);
+      navigate("/feed");
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   return (
     <>
       <div className="login-content">
@@ -9,29 +33,46 @@ export default function LogIn() {
             <p id="login-log">log&nbsp;</p>
             <p id="login-in">in</p>
           </div>
-          <div className="login-card">
-            <p className="login-label">username</p>
+          <form className="login-card" onSubmit={handleSubmit}>
+            <label className="login-label" htmlFor="email">
+              email
+            </label>
             <input
+              id="email"
+              value={email}
               className="username-input"
-              type="text"
+              type="email"
               label="Username"
-              placeholder="enter username..."
+              placeholder="enter email address..."
+              required
+              onChange={(e) => setEmail(e.target.value)}
             />
-            <p className="login-label">password</p>
+            <label className="login-label" htmlFor="password">
+              password
+            </label>
             <input
+              id="password"
+              value={password}
               className="password-input"
-              type="text"
+              type="password"
               label="Password"
               placeholder="enter password..."
+              required
+              onChange={(e) => setPassword(e.target.value)}
             />
+            {error && (
+              <p className="login-error" role="alert">
+                {error}
+              </p>
+            )}
             <div className="login-signup">
               <p className="login-signup-text">don't have an account?</p>
-              <p className="login-signup-link">sign up</p>
+              <Link to="/signup" className="login-signup-link">sign up</Link>
             </div>
-            <div className="login-btn">
-              <p className="login-btn-text">log in</p>
-            </div>
-          </div>
+            <button className="login-btn" type="submit" disabled={submitting}>
+              <span className="login-btn-text">log in</span>
+            </button>
+          </form>
         </div>
       </div>
     </>
