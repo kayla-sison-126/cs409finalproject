@@ -84,8 +84,10 @@
   gap: 8px;
 }
 
-.add-friends-btn {
+/* .filter-btn sets a fixed width in Feed.css; the extra class wins so the label fits */
+.filter-btn.add-friends-btn {
   width: auto;
   padding: 4px 10px;
   cursor: pointer;
+  white-space: nowrap;
 }

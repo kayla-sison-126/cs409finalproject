@@ -77,9 +77,11 @@ export default function Feed() {
               aria-expanded={showFindFriends}
               onClick={() => setShowFindFriends((s) => !s)}
             >
-              <p className="filter-btn-text">+ add friends</p>
+              <p className="filter-btn-text">
+                {showFindFriends ? "close" : "+ add friends"}
+              </p>
             </button>
-            <div
+            {/* <div
               className="filter-btn"
               role="button"
               tabIndex={0}
@@ -89,7 +91,7 @@ export default function Feed() {
             >
               <Filter />
               <p className="filter-btn-text">filter</p>
-            </div>
+            </div> */}
           </div>
         </div>
 

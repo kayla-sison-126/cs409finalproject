@@ -53,7 +53,7 @@ export default function Post({ post, onLike, onOpenComments }) {
                 <CommentIcon />
                 <p className="num-comments">{post.commentCount}</p>
               </button>
-              <BookmarkUnbookmarked />
+              {/* <BookmarkUnbookmarked /> */}
             </div>
           </div>
         </div>
