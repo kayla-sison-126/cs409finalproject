@@ -33,7 +33,7 @@ module.exports = function (router) {
   // Example: POST /api/me/products
   router.post('/me/products', auth, async (req, res) => {
     try {
-      const { list, product, shade } = req.body;
+      const { list, product, shade, caption } = req.body;
 
       if (!['shelf', 'wishlist'].includes(list)) {
         return res.status(400).json({
@@ -69,7 +69,8 @@ module.exports = function (router) {
         {
           $set: {
             product: productSnapshot,
-            shade: shade || {}
+            shade: shade || {},
+            caption: typeof caption === 'string' ? caption.trim() : ''
           }
         },
         {

@@ -13,6 +13,7 @@ function ProductResultsPopup({
   const [matchingProducts, setMatchingProducts] = useState([]);
   const [selectedProducts, setSelectedProducts] = useState([]);
   const [selectedShades, setSelectedShades] = useState({});
+  const [captions, setCaptions] = useState({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [saveError, setSaveError] = useState("");
@@ -86,6 +87,12 @@ function ProductResultsPopup({
         delete updated[productId];
         return updated;
       });
+
+      setCaptions((previous) => {
+        const updated = { ...previous };
+        delete updated[productId];
+        return updated;
+      });
     } else {
       setSelectedProducts((previous) => [...previous, product]);
 
@@ -105,7 +112,15 @@ function ProductResultsPopup({
     }));
   };
 
-  // Send selected products to the parent component to save.
+  // Change a product's caption.
+  const handleCaptionChange = (productId, caption) => {
+    setCaptions((previous) => ({
+      ...previous,
+      [productId]: caption
+    }));
+  };
+
+  // Send selected products and captions to the parent component.
   const handleAddSelections = async () => {
     setSaving(true);
     setSaveError("");
@@ -121,7 +136,8 @@ function ProductResultsPopup({
 
         return {
           ...product,
-          selectedShade
+          selectedShade,
+          caption: captions[product.apiProductId] || ""
         };
       });
 
@@ -156,7 +172,7 @@ function ProductResultsPopup({
         <div className="results-header">
           <h2>matching products</h2>
           <p>
-            Select the products you want to add and choose your preferred shade.
+            Select the products you want to add, choose a shade, and write a caption.
           </p>
         </div>
 
@@ -229,27 +245,51 @@ function ProductResultsPopup({
                       </p>
 
                       {isSelected && (
-                        product.shades.length > 0 ? (
-                          <select
-                            className="results-shade-select"
-                            value={selectedShades[product.apiProductId] ?? 0}
-                            onChange={(event) =>
-                              handleShadeChange(
-                                product.apiProductId,
-                                event.target.value
-                              )
-                            }
-                            aria-label={`Choose shade for ${product.name}`}
-                          >
-                            {product.shades.map((shade, index) => (
-                              <option key={index} value={index}>
-                                {shade.name}
-                              </option>
-                            ))}
-                          </select>
-                        ) : (
-                          <p>No shades listed</p>
-                        )
+                        <>
+                          {product.shades.length > 0 ? (
+                            <select
+                              className="results-shade-select"
+                              value={selectedShades[product.apiProductId] ?? 0}
+                              onChange={(event) =>
+                                handleShadeChange(
+                                  product.apiProductId,
+                                  event.target.value
+                                )
+                              }
+                              aria-label={`Choose shade for ${product.name}`}
+                            >
+                              {product.shades.map((shade, index) => (
+                                <option key={index} value={index}>
+                                  {shade.name}
+                                </option>
+                              ))}
+                            </select>
+                          ) : (
+                            <p>No shades listed</p>
+                          )}
+
+                          <div className="results-caption">
+                            <label htmlFor={`caption-${product.apiProductId}`}>
+                              Your caption
+                            </label>
+                            <textarea
+                              id={`caption-${product.apiProductId}`}
+                              value={captions[product.apiProductId] || ""}
+                              onChange={(event) =>
+                                handleCaptionChange(
+                                  product.apiProductId,
+                                  event.target.value
+                                )
+                              }
+                              placeholder="Write a caption..."
+                              maxLength={200}
+                              rows={3}
+                            />
+                            <p>
+                              {(captions[product.apiProductId] || "").length}/200
+                            </p>
+                          </div>
+                        </>
                       )}
                     </div>
                   </div>

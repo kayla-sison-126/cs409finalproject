@@ -126,7 +126,7 @@ function WishlistCard({ savedProduct, onSaveCaption }) {
               <>
                 <p>{savedProduct.caption || "No caption yet."}</p>
 
-                <button
+                {/* <button
                   type="button"
                   onClick={() => {
                     setCaptionDraft(savedProduct.caption || "");
@@ -134,7 +134,7 @@ function WishlistCard({ savedProduct, onSaveCaption }) {
                   }}
                 >
                   Edit caption
-                </button>
+                </button> */}
               </>
             )}
           </div>
@@ -178,7 +178,8 @@ export default function YourWishlist() {
         body: {
           list: result.destination,
           product: product,
-          shade: product.selectedShade || {}
+          shade: product.selectedShade || {},
+          caption: product.caption || ""
         }
       });
 

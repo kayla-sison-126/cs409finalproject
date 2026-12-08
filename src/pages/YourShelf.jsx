@@ -48,7 +48,6 @@ export default function Shelf() {
   const [showPopup, setShowPopup] = useState(false);
   const [shelfProducts, setShelfProducts] = useState([]);
   const [selectedProduct, setSelectedProduct] = useState(null);
-  const [isEditingCaption, setIsEditingCaption] = useState(false);
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -70,7 +69,7 @@ export default function Shelf() {
     loadShelf();
   }, []);
 
-  // Save selected products to the Shelf
+  // Save selected products and their captions to the Shelf
   const handleComplete = async (result) => {
     const savedProducts = [];
 
@@ -80,7 +79,8 @@ export default function Shelf() {
         body: {
           list: "shelf",
           product,
-          shade: product.selectedShade || {}
+          shade: product.selectedShade || {},
+          caption: product.caption || ""
         }
       });
 
@@ -104,25 +104,6 @@ export default function Shelf() {
 
       return updated;
     });
-  };
-
-  // Save a caption for a Shelf product
-  const handleSaveCaption = async (savedProduct, caption) => {
-    const updatedProduct = await api(
-      `/me/products/${savedProduct._id}/caption`,
-      {
-        method: "PUT",
-        body: { caption }
-      }
-    );
-
-    setShelfProducts((previous) =>
-      previous.map((item) =>
-        item._id === updatedProduct._id ? updatedProduct : item
-      )
-    );
-
-    setSelectedProduct(updatedProduct);
   };
 
   // Filter products using the search bar
@@ -152,10 +133,6 @@ export default function Shelf() {
       </div>
 
       <div className="shelf-controls">
-        {/* <button className="shelf-btn" type="button">
-          filter
-        </button> */}
-
         <label className="shelf-search">
           <input
             type="text"
@@ -183,6 +160,11 @@ export default function Shelf() {
           <p>Your Shelf is empty. Add some products to get started!</p>
         )}
 
+        {!loading && !error && shelfProducts.length > 0 &&
+          filteredProducts.length === 0 && (
+            <p>No matching products found.</p>
+          )}
+
         {groupedProducts.map(({ category, products }) => (
           products.length > 0 && (
             <section className="shelf-row" key={category}>
@@ -193,10 +175,7 @@ export default function Shelf() {
                   <ProductTile
                     key={savedProduct._id}
                     product={savedProduct.product}
-                    onClick={() => {
-                      setSelectedProduct(savedProduct);
-                      setIsEditingCaption(false);
-                    }}
+                    onClick={() => setSelectedProduct(savedProduct)}
                   />
                 ))}
               </div>
@@ -268,74 +247,10 @@ export default function Shelf() {
                 <div className="shelf-popup-caption">
                   <p>
                     <strong>caption:</strong>{" "}
-                    {!isEditingCaption && (
-                      <em>
-                        {selectedProduct.caption || "No caption yet."}
-                      </em>
-                    )}
+                    <em>
+                      {selectedProduct.caption || "No caption yet."}
+                    </em>
                   </p>
-
-                  {isEditingCaption && (
-                    <>
-                      <textarea
-                        value={selectedProduct.caption || ""}
-                        onChange={(event) =>
-                          setSelectedProduct({
-                            ...selectedProduct,
-                            caption: event.target.value
-                          })
-                        }
-                        placeholder="Write a caption..."
-                        maxLength={200}
-                      />
-
-                      <p>
-                        {(selectedProduct.caption || "").length}/200
-                      </p>
-
-                      <button
-                        type="button"
-                        onClick={async () => {
-                          try {
-                            await handleSaveCaption(
-                              selectedProduct,
-                              selectedProduct.caption || ""
-                            );
-                            setIsEditingCaption(false);
-                          } catch (error) {
-                            alert(
-                              "Could not save caption. Please try again."
-                            );
-                          }
-                        }}
-                      >
-                        Save
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => {
-                          const original = shelfProducts.find(
-                            (item) => item._id === selectedProduct._id
-                          );
-
-                          setSelectedProduct(original);
-                          setIsEditingCaption(false);
-                        }}
-                      >
-                        Cancel
-                      </button>
-                    </>
-                  )}
-
-                  {!isEditingCaption && (
-                    <button
-                      type="button"
-                      onClick={() => setIsEditingCaption(true)}
-                    >
-                      Edit
-                    </button>
-                  )}
                 </div>
               </div>
 
