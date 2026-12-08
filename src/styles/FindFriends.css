@@ -1,0 +1,93 @@
+.find-friends {
+  background-color: #4f372b;
+  border: 3px solid #754c5b;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+  color: #f8efe6;
+}
+
+.find-friends-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 2px solid #754c5b;
+  font-size: 14px;
+}
+
+.find-friends-error,
+.find-friends-empty {
+  font-size: 14px;
+  margin: 8px 0 0;
+}
+
+.find-friends-list {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.find-friends-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+}
+
+.find-friends-names {
+  flex: 1;
+  min-width: 0;
+}
+
+.find-friends-names p {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.find-friends-handle {
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.find-friends-name {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.follow-btn {
+  padding: 4px 12px;
+  border-radius: 8px;
+  border: 2px solid #754c5b;
+  background-color: #f8efe6;
+  color: #4f372b;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.follow-btn.following {
+  background-color: #754c5b;
+  color: #f8efe6;
+}
+
+.follow-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.yourfeed-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* .filter-btn sets a fixed width in Feed.css; the extra class wins so the label fits */
+.filter-btn.add-friends-btn {
+  width: auto;
+  padding: 4px 10px;
+  cursor: pointer;
+  white-space: nowrap;
+}

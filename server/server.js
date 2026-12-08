@@ -28,7 +28,10 @@ app.use(express.json());
 
 require('./routes')(app, router);
 
-// Catch-all error handler (must come after routes)
+const dist = path.join(__dirname, '..', 'dist');
+app.use(express.static(dist));
+app.use((req, res) => res.sendFile(path.join(dist, 'index.html')));
+
 app.use(function (err, req, res, next) {
     console.error(err);
     res.status(err.status || 500).json({ error: err.message || 'Server error' });

@@ -1,37 +1,59 @@
+import { useState } from "react";
 import ProfilePhotoDefaultMd from "./svgs/ProfilePhotoDefaultMd.jsx";
 import LikeUnliked from "./svgs/LikeUnliked.jsx";
+import LikeLiked from "./svgs/LikeLiked.jsx";
 import CommentIcon from "./svgs/CommentIcon.jsx";
 import BookmarkUnbookmarked from "./svgs/BookmarkUnbookmarked.jsx";
-import SampleImg from "../assets/sampleImg.jpg";
+import SampleImg from "../assets/sample_img.jpg";
 import "../styles/Post.css";
 
-export default function Post() {
+const cap = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : "");
+
+export default function Post({ post, onLike, onOpenComments }) {
+  const [imgFailed, setImgFailed] = useState(false);
+  if (!post) return null;
+
+  const { author, type, product, shade, caption } = post;
+  const showImg = product.image && !imgFailed;
+
   return (
     <div className="post">
       <div className="post-left">
         <div className="post-header">
           <ProfilePhotoDefaultMd />
-          <p className="handle-text">@loremipsum</p>
+          <p className="handle-text">@{author.username}</p>
         </div>
         <div className="post-body">
           <div className="post-body-left">
-            <p>Name added a new product to their shelf!</p>
-            <p className="post-product-name">
-              Stila Stay All Day® Waterproof Liquid Eye Liner
+            <p>
+              {author.name || author.username} added a new product to their {type}!
             </p>
-            <p>Category: Eye</p>
-            <p>Shade: intense black (jet black)</p>
+            <p className="post-product-name">Product Name: {product.name}</p>
+            <p>Category: {cap(product.category)}</p>
+            {shade?.name && <p>Shade: {shade.name}</p>}
+            {caption && <p className="post-caption">Caption: {caption}</p>}
 
             <div className="post-interactions">
-              <div className="post-likes">
-                <LikeUnliked />
-                <p className="num-likes">4</p>
-              </div>
-              <div className="post-comments">
+              <button
+                type="button"
+                className="post-likes"
+                onClick={() => onLike(post._id)}
+                aria-label={post.likedByMe ? "Unlike" : "Like"}
+                aria-pressed={post.likedByMe}
+              >
+                {post.likedByMe ? <LikeLiked /> : <LikeUnliked />}
+                <p className="num-likes">{post.likeCount}</p>
+              </button>
+              <button
+                type="button"
+                className="post-comments"
+                onClick={() => onOpenComments(post._id)}
+                aria-label="View comments"
+              >
                 <CommentIcon />
-                <p className="num-comments">2</p>
-              </div>
-              <BookmarkUnbookmarked />
+                <p className="num-comments">{post.commentCount}</p>
+              </button>
+              {/* <BookmarkUnbookmarked /> */}
             </div>
           </div>
         </div>
@@ -39,7 +61,19 @@ export default function Post() {
 
       <div className="post-right">
         <div className="product-img">
-          <img src={SampleImg} style={{ width: "175px" }} />
+          {showImg ? (
+            <img
+              src={product.image}
+              alt={product.name}
+              style={{ width: "175px" }}
+              onError={() => setImgFailed(true)}
+            />
+          ) : (
+            <div className="img-unavailable">
+              <img src={SampleImg} alt="" style={{ width: "175px", opacity: 0.5 }} />
+              <p className="img-unavailable-text">image not available</p>
+            </div>
+          )}
         </div>
       </div>
     </div>

@@ -9,6 +9,7 @@
 /* right side ----------------------------------------  */
 .yourprofile-content-right {
   width: 70%;
+  min-width: 725px;
   margin-left: 50px;
 }
 
@@ -30,6 +31,7 @@
 /* left side ----------------------------------------  */
 .yourprofile-content-left {
   width: 30%;
+  min-width: 250px;
   margin-top: 35px;
 }
 
