@@ -2,11 +2,12 @@ import { useEffect, useState } from "react";
 import ProfilePhotoDefaultSm from "./svgs/ProfilePhotoDefaultSm.jsx";
 import LikeUnliked from "./svgs/LikeUnliked.jsx";
 import LikeLiked from "./svgs/LikeLiked.jsx";
-import Comment from "./Comment.jsx";
-import BookmarkUnbookmarked from "./svgs/BookmarkUnbookmarked.jsx";
-import SampleImg from "../assets/sampleImg.jpg";
+import CommentIcon from "./svgs/CommentIcon.jsx";
+import SampleImg from "../assets/sample_img.jpg";
 import { getComments, addComment } from "../postApi";
 import "../styles/CommentsPanel.css";
+
+const cap = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : "");
 
 export default function CommentsPanel({ post, onClose, onLike, onCommentAdded }) {
   const [comments, setComments] = useState([]);
@@ -75,9 +76,10 @@ export default function CommentsPanel({ post, onClose, onLike, onCommentAdded })
             <p className="cp-line">
               <strong>{author.name || author.username}</strong> added a new product to their {type}!
             </p>
-            <p className="cp-product">{product.name}</p>
+            <p className="cp-product">Product Name: {product.name}</p>
+            <p className="cp-shade">Category: {cap(product.category)}</p>
             {shade?.name && <p className="cp-shade">Shade: {shade.name}</p>}
-            {caption && <p className="cp-caption">{caption}</p>}
+            {caption && <p className="cp-caption">Caption: {caption}</p>}
 
             <div className="cp-stats">
               <button
@@ -91,7 +93,7 @@ export default function CommentsPanel({ post, onClose, onLike, onCommentAdded })
                 <span>{post.likeCount}</span>
               </button>
               <span className="cp-stat" aria-label={`${post.commentCount} comments`}>
-                <Comment />
+                <CommentIcon />
                 <span>{post.commentCount}</span>
               </span>
             </div>
@@ -101,9 +103,11 @@ export default function CommentsPanel({ post, onClose, onLike, onCommentAdded })
             {showImg ? (
               <img src={product.image} alt={product.name} onError={() => setImgFailed(true)} />
             ) : (
-              <img src={SampleImg} alt="" className="cp-image-fallback" />
+              <>
+                <img src={SampleImg} alt="" className="cp-image-fallback" />
+                <p className="cp-image-unavailable">image not available</p>
+              </>
             )}
-            <span className="cp-bookmark"><BookmarkUnbookmarked /></span>
           </div>
         </div>
 

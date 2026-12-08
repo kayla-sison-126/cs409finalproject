@@ -4,7 +4,7 @@ import LikeUnliked from "./svgs/LikeUnliked.jsx";
 import LikeLiked from "./svgs/LikeLiked.jsx";
 import CommentIcon from "./svgs/CommentIcon.jsx";
 import BookmarkUnbookmarked from "./svgs/BookmarkUnbookmarked.jsx";
-import SampleImg from "../assets/sampleImg.jpg";
+import SampleImg from "../assets/sample_img.jpg";
 import "../styles/Post.css";
 
 const cap = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : "");
@@ -69,7 +69,10 @@ export default function Post({ post, onLike, onOpenComments }) {
               onError={() => setImgFailed(true)}
             />
           ) : (
-            <img src={SampleImg} alt="" style={{ width: "175px", opacity: 0.5 }} />
+            <div className="img-unavailable">
+              <img src={SampleImg} alt="" style={{ width: "175px", opacity: 0.5 }} />
+              <p className="img-unavailable-text">image not available</p>
+            </div>
           )}
         </div>
       </div>

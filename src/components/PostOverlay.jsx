@@ -5,7 +5,7 @@ import LikeLiked from "./svgs/LikeLiked.jsx";
 import CommentIcon from "./svgs/CommentIcon.jsx";
 import BookmarkUnbookmarked from "./svgs/BookmarkUnbookmarked.jsx";
 import Exit from "./svgs/Exit.jsx";
-import SampleImg from "../assets/sampleImg.jpg";
+import SampleImg from "../assets/sample_img.jpg";
 import Comment from "./Comment.jsx";
 import { getComments, addComment } from "../postApi";
 import "../styles/PostOverlay.css";
