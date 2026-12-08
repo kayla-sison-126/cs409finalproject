@@ -1,5 +1,7 @@
+import { useState } from "react";
 import ProfilePhotoDefaultMd from "./svgs/ProfilePhotoDefaultMd.jsx";
 import LikeUnliked from "./svgs/LikeUnliked.jsx";
+import LikeLiked from "./svgs/LikeLiked.jsx";
 import CommentIcon from "./svgs/CommentIcon.jsx";
 import BookmarkUnbookmarked from "./svgs/BookmarkUnbookmarked.jsx";
 import SampleImg from "../assets/sampleImg.jpg";
@@ -19,8 +21,6 @@ export default function Post({ post, onLike, onOpenComments }) {
       <div className="post-left">
         <div className="post-header">
           <ProfilePhotoDefaultMd />
-          <p className="handle-text">@loremipsum</p>
-          <ProfilePhotoDefaultSm />
           <p className="handle-text">@{author.username}</p>
         </div>
         <div className="post-body">
@@ -28,20 +28,31 @@ export default function Post({ post, onLike, onOpenComments }) {
             <p>
               {author.name || author.username} added a new product to their {type}!
             </p>
-            <p className="post-product-name">{product.name}</p>
+            <p className="post-product-name">Product Name: {product.name}</p>
             <p>Category: {cap(product.category)}</p>
             {shade?.name && <p>Shade: {shade.name}</p>}
-            {caption && <p className="post-caption">{caption}</p>}
+            {caption && <p className="post-caption">Caption: {caption}</p>}
 
             <div className="post-interactions">
-              <div className="post-likes">
-                <LikeUnliked />
-                <p className="num-likes">4</p>
-              </div>
-              <div className="post-comments">
+              <button
+                type="button"
+                className="post-likes"
+                onClick={() => onLike(post._id)}
+                aria-label={post.likedByMe ? "Unlike" : "Like"}
+                aria-pressed={post.likedByMe}
+              >
+                {post.likedByMe ? <LikeLiked /> : <LikeUnliked />}
+                <p className="num-likes">{post.likeCount}</p>
+              </button>
+              <button
+                type="button"
+                className="post-comments"
+                onClick={() => onOpenComments(post._id)}
+                aria-label="View comments"
+              >
                 <CommentIcon />
-                <p className="num-comments">2</p>
-              </div>
+                <p className="num-comments">{post.commentCount}</p>
+              </button>
               <BookmarkUnbookmarked />
             </div>
           </div>

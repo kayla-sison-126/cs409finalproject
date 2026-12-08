@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import Post from "../components/Post";
 import CommentsPanel from "../components/CommentsPanel";
+import FindFriends from "../components/FindFriends";
 import Filter from "../components/svgs/Filter.jsx";
 import { getPosts, toggleLike } from "../postApi";
 import "../styles/Feed.css";
@@ -16,6 +17,9 @@ export default function Feed() {
   const [filters, setFilters] = useState({ category: "", type: "" });
   const [showFilters, setShowFilters] = useState(false);
   const [openPostId, setOpenPostId] = useState(null);
+  const [showFindFriends, setShowFindFriends] = useState(false);
+  // bumped after a follow/unfollow so the feed reloads with that person's posts
+  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
     setLoading(true);
@@ -24,7 +28,7 @@ export default function Feed() {
       .then(setPosts)
       .catch((e) => setError(e.message || "Could not load your feed."))
       .finally(() => setLoading(false));
-  }, [filters]);
+  }, [filters, reloadKey]);
 
   const updatePost = (id, changes) =>
     setPosts((prev) => prev.map((p) => (p._id === id ? { ...p, ...changes } : p)));
@@ -66,18 +70,32 @@ export default function Feed() {
             <p id="yourfeed-your">your&nbsp;</p>
             <p id="yourfeed-feed">feed</p>
           </div>
-          <div
-            className="filter-btn"
-            role="button"
-            tabIndex={0}
-            aria-expanded={showFilters}
-            onClick={() => setShowFilters((s) => !s)}
-            onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && setShowFilters((s) => !s)}
-          >
-            <Filter />
-            <p className="filter-btn-text">filter</p>
+          <div className="yourfeed-actions">
+            <button
+              type="button"
+              className="filter-btn add-friends-btn"
+              aria-expanded={showFindFriends}
+              onClick={() => setShowFindFriends((s) => !s)}
+            >
+              <p className="filter-btn-text">+ add friends</p>
+            </button>
+            <div
+              className="filter-btn"
+              role="button"
+              tabIndex={0}
+              aria-expanded={showFilters}
+              onClick={() => setShowFilters((s) => !s)}
+              onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && setShowFilters((s) => !s)}
+            >
+              <Filter />
+              <p className="filter-btn-text">filter</p>
+            </div>
           </div>
         </div>
+
+        {showFindFriends && (
+          <FindFriends onChange={() => setReloadKey((k) => k + 1)} />
+        )}
 
         {showFilters && (
           <div className="feed-filters">

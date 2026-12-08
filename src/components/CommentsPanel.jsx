@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import ProfilePhotoDefaultSm from "./svgs/ProfilePhotoDefaultSm.jsx";
 import LikeUnliked from "./svgs/LikeUnliked.jsx";
 import LikeLiked from "./svgs/LikeLiked.jsx";
-import Comment from "./svgs/Comment.jsx";
+import Comment from "./Comment.jsx";
 import BookmarkUnbookmarked from "./svgs/BookmarkUnbookmarked.jsx";
 import SampleImg from "../assets/sampleImg.jpg";
 import { getComments, addComment } from "../postApi";

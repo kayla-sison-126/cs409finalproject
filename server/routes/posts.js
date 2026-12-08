@@ -1,9 +1,8 @@
 const mongoose = require('mongoose');
 const Post = require('../models/Post');
 const Comment = require('../models/Comment');
-const { requireAuth, optionalAuth } = require('../middleware/tempAuth');
-// When Member 1's auth is merged, change the line above to:
-// const { requireAuth, optionalAuth } = require('../middleware/auth');
+const requireAuth = require('../middleware/auth');
+const optionalAuth = require('../middleware/optionalAuth');
 
 function shape(post, me) {
   const p = post.toObject();
