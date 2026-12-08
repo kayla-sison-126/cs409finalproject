@@ -2,6 +2,7 @@
 const mongoose = require('mongoose');
 const UserProduct = require('../models/UserProduct');
 const auth = require('../middleware/auth');
+const createPostForItem = require('../helpers/createPostForItem');
 
 module.exports = function (router) {
 
@@ -60,12 +61,17 @@ module.exports = function (router) {
         category: product.category || ''
       };
 
+      const itemFilter = {
+        user: req.user._id,
+        list: list,
+        'product.apiProductId': productSnapshot.apiProductId
+      };
+
+      // Only post to the feed the first time a product is added to this list.
+      const alreadySaved = await UserProduct.exists(itemFilter);
+
       const savedProduct = await UserProduct.findOneAndUpdate(
-        {
-          user: req.user._id,
-          list: list,
-          'product.apiProductId': productSnapshot.apiProductId
-        },
+        itemFilter,
         {
           $set: {
             product: productSnapshot,
@@ -79,6 +85,16 @@ module.exports = function (router) {
           runValidators: true
         }
       );
+
+      if (!alreadySaved) {
+        await createPostForItem({
+          userId: req.user._id,
+          list,
+          product: productSnapshot,
+          shade: savedProduct.shade,
+          caption: savedProduct.caption
+        });
+      }
 
       res.status(200).json(savedProduct);
     } catch (error) {
