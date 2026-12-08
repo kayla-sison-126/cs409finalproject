@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useAuth } from "../AuthContext";
 import { api } from "../api";
 import ProfilePhotoDefaultLg from "../components/svgs/ProfilePhotoDefaultLg.jsx";
-import Post from "../components/Post";
+import UserPosts from "../components/UserPosts";
 import "../styles/YourProfile.css";
 
 export default function YourProfile() {
@@ -157,10 +157,7 @@ export default function YourProfile() {
             <p id="yourupdates-updates">updates</p>
           </div>
           <div className="your-posts">
-            {/* temp */}
-            <Post />
-            <Post />
-            <Post />
+            <UserPosts userId={user._id} />
           </div>
         </div>
       </div>
