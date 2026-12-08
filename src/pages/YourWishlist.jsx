@@ -126,7 +126,7 @@ function WishlistCard({ savedProduct, onSaveCaption }) {
               <>
                 <p>{savedProduct.caption || "No caption yet."}</p>
 
-                <button
+                {/* <button
                   type="button"
                   onClick={() => {
                     setCaptionDraft(savedProduct.caption || "");
@@ -134,7 +134,7 @@ function WishlistCard({ savedProduct, onSaveCaption }) {
                   }}
                 >
                   Edit caption
-                </button>
+                </button> */}
               </>
             )}
           </div>
@@ -149,6 +149,7 @@ export default function YourWishlist() {
   const [wishlistProducts, setWishlistProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [search, setSearch] = useState("");
 
   // Load saved wishlist products
   useEffect(() => {
@@ -177,7 +178,8 @@ export default function YourWishlist() {
         body: {
           list: result.destination,
           product: product,
-          shade: product.selectedShade || {}
+          shade: product.selectedShade || {},
+          caption: product.caption || ""
         }
       });
 
@@ -220,6 +222,24 @@ export default function YourWishlist() {
     );
   };
 
+  const filteredProducts = wishlistProducts.filter((savedProduct) => {
+    const searchText = search.toLowerCase().trim();
+
+    const name = savedProduct.product.name || "";
+    const brand = savedProduct.product.brand || "";
+    const productType = savedProduct.product.productType || "";
+    const shade = savedProduct.shade?.name || "";
+    const caption = savedProduct.caption || "";
+
+    return (
+      name.toLowerCase().includes(searchText) ||
+      brand.toLowerCase().includes(searchText) ||
+      productType.toLowerCase().includes(searchText) ||
+      shade.toLowerCase().includes(searchText) ||
+      caption.toLowerCase().includes(searchText)
+    );
+  });
+
   return (
     <div className="shelf-content wishlist-page">
       <div className="yourshelf-title">
@@ -228,12 +248,17 @@ export default function YourWishlist() {
       </div>
 
       <div className="shelf-controls">
-        <button className="shelf-btn" type="button">
+        {/* <button className="shelf-btn" type="button">
           filter
-        </button>
+        </button> */}
 
         <label className="shelf-search">
-          <input type="text" placeholder="find your product..." />
+          <input
+            type="text"
+            placeholder="find your product..."
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+          />
         </label>
 
         <button
@@ -251,7 +276,7 @@ export default function YourWishlist() {
 
       {/* Pinterest-style product gallery */}
       <div className="wishlist-gallery">
-        {wishlistProducts.map((savedProduct) => (
+        {filteredProducts.map((savedProduct) => (
           <WishlistCard
             key={savedProduct._id}
             savedProduct={savedProduct}
@@ -259,6 +284,14 @@ export default function YourWishlist() {
           />
         ))}
       </div>
+
+      {filteredProducts.length === 0 && !loading && (
+        <p>
+          {search
+            ? "No matching products found."
+            : "Your wishlist is empty. Add your first product!"}
+        </p>
+      )}
 
       {/* Add product popup */}
       {showPopup && (

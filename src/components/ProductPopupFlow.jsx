@@ -1,5 +1,6 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { api } from "../api";
 import ProductFilterPopup from "./ProductFilterPopup";
 import ProductResultsPopup from "./ProductResultsPopup";
 
@@ -11,19 +12,6 @@ function ProductPopupFlow({
     const productTypes = [
         "Blush", "Bronzer", "Eyebrow", "Eyeliner", "Eyeshadow",
         "Foundation", "Lip Liner", "Lipstick", "Mascara", "Nail Polish"
-    ];
-
-    const productCategories = [
-        "Any", "Bb cc", "Concealer", "Contour", "Cream",
-        "Gel", "Highlighter", "Lip gloss", "Lip stain", "Lipstick",
-        "Liquid", "Mineral", "Palette", "Pencil", "Powder"
-    ];
-
-    const productTags = [
-        "Any", "Chemical Free", "Gluten Free", "Hypo-allergenic",
-        "Natural", "No Talc", "Non-GMO", "Peanut Free Product",
-        "Sugar Free", "USDA Organic", "Vegan", "alcohol free",
-        "cruelty free", "oil free", "silicone free", "water free"
     ];
 
     const tagDefinitions = {
@@ -49,6 +37,112 @@ function ProductPopupFlow({
     const [selectedTypes, setSelectedTypes] = useState([]);
     const [selectedCategories, setSelectedCategories] = useState([]);
     const [selectedTags, setSelectedTags] = useState([]);
+
+    const [productCategories, setProductCategories] = useState(["Any"]);
+    const [productTags, setProductTags] = useState(["Any"]);
+    const [loadingOptions, setLoadingOptions] = useState(false);
+    const [optionsError, setOptionsError] = useState("");
+
+    // Convert database values into readable option labels
+    const formatOption = (value) => {
+        return value
+            .trim()
+            .replace(/[_-]+/g, " ")
+            .replace(/\b\w/g, (letter) => letter.toUpperCase());
+    };
+
+    // Make values comparable even if capitalization or spacing differs
+    const normalizeOption = (value) => {
+        return value.trim().toLowerCase().replace(/[\s-]+/g, "_");
+    };
+
+    // Reset category and tag selections when product types change
+    const handleTypesChange = (updatedTypes) => {
+        setSelectedTypes(updatedTypes);
+        setSelectedCategories([]);
+        setSelectedTags([]);
+    };
+
+    // Get available categories and tags from matching database products
+    useEffect(() => {
+        if (selectedTypes.length === 0) {
+            setProductCategories(["Any"]);
+            setProductTags(["Any"]);
+            return;
+        }
+
+        let isCurrentRequest = true;
+
+        const loadFilterOptions = async () => {
+            setLoadingOptions(true);
+            setOptionsError("");
+
+            try {
+                const products = await api(
+                    `/products?types=${encodeURIComponent(selectedTypes.join(","))}`
+                );
+
+                if (!isCurrentRequest) return;
+
+                // Collect unique categories from matching products
+                const categories = [
+                    ...new Set(
+                        products
+                            .map((product) => product.category)
+                            .filter(Boolean)
+                    )
+                ];
+
+                // Collect unique tags from matching products
+                const tags = [
+                    ...new Set(
+                        products.flatMap((product) => product.tags || [])
+                    )
+                ];
+
+                setProductCategories([
+                    "Any",
+                    ...categories
+                        .sort((a, b) => a.localeCompare(b))
+                        .map(formatOption)
+                ]);
+
+                setProductTags([
+                    "Any",
+                    ...tags
+                        .sort((a, b) => a.localeCompare(b))
+                        .map(formatOption)
+                ]);
+            } catch (error) {
+                if (!isCurrentRequest) return;
+
+                console.error("Could not load product filter options:", error);
+                setOptionsError("Could not load product categories and tags. Please try again.");
+                setProductCategories(["Any"]);
+                setProductTags(["Any"]);
+            } finally {
+                if (isCurrentRequest) {
+                    setLoadingOptions(false);
+                }
+            }
+        };
+
+        loadFilterOptions();
+
+        return () => {
+            isCurrentRequest = false;
+        };
+    }, [selectedTypes]);
+
+    // Only show definitions for tags available in the selected products
+    const availableTagDefinitions = Object.fromEntries(
+        Object.entries(tagDefinitions).filter(([tag]) =>
+            productTags.some(
+                (availableTag) =>
+                    normalizeOption(availableTag) === normalizeOption(tag)
+            )
+        )
+    );
 
     const handleNext = () => {
         setCurrentStep((previousStep) => previousStep + 1);
@@ -78,7 +172,7 @@ function ProductPopupFlow({
                 title="product type"
                 options={productTypes}
                 selectedOptions={selectedTypes}
-                onSelectionChange={setSelectedTypes}
+                onSelectionChange={handleTypesChange}
                 onClose={onClose}
                 onNext={handleNext}
                 columns={5}
@@ -109,7 +203,7 @@ function ProductPopupFlow({
                 onNext={handleNext}
                 columns={5}
                 isFinal={true}
-                tagDefinitions={tagDefinitions}
+                tagDefinitions={availableTagDefinitions}
             />
         );
     } else {
@@ -126,6 +220,14 @@ function ProductPopupFlow({
 
     return (
         <div className="popup-overlay">
+            {loadingOptions && currentStep === 1 && (
+                <p>Loading available categories and tags...</p>
+            )}
+
+            {optionsError && currentStep === 1 && (
+                <p>{optionsError}</p>
+            )}
+
             {activePopup}
         </div>
     );

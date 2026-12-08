@@ -7,11 +7,12 @@
 }
 
 .navbar-logo {
-  font-family: "Chonburi", Georgia, serif; /* swap for your logo font */
-  font-size: 32px;
-  color: #f8d9d9;
-  text-decoration: none;
-  text-shadow: 2px 3px 4px rgba(0, 0, 0, 0.35);
+  display: flex;
+}
+
+.navbar-logo svg {
+  height: 44px;
+  width: auto;
 }
 
 .navbar-links {

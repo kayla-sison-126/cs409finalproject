@@ -1,5 +1,6 @@
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { useAuth } from "../AuthContext";
+import Logo from "./svgs/Logo";
 import "../styles/Navbar.css";
 
 const LINKS = [
@@ -15,9 +16,8 @@ export default function Navbar() {
   return (
     <header className="navbar">
       <Link to={user ? "/feed" : "/login"} className="navbar-logo">
-        Beauty Bucket
+        <Logo />
       </Link>
-      
 
       {!loading && user && (
         <>
