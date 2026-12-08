@@ -87,48 +87,48 @@ module.exports = function (router) {
   });
 
 
-  // Update the caption on a saved product
-  // Example: PUT /api/me/products/:id/caption
-  router.put('/me/products/:id/caption', auth, async (req, res) => {
-    try {
-      const { id } = req.params;
-      const { caption } = req.body;
+// Update the caption on a saved product
+// Example: PUT /api/me/products/:id/caption
+router.put('/me/products/:id/caption', auth, async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { caption } = req.body;
 
-      if (!mongoose.isValidObjectId(id)) {
-        return res.status(400).json({ error: 'Invalid product ID' });
-      }
-
-      if (typeof caption !== 'string') {
-        return res.status(400).json({ error: 'Caption must be text' });
-      }
-
-      const savedProduct = await UserProduct.findOneAndUpdate(
-        {
-          _id: id,
-          user: req.user._id,
-          list: 'wishlist'
-        },
-        {
-          $set: { caption: caption.trim() }
-        },
-        {
-          new: true,
-          runValidators: true
-        }
-      );
-
-      if (!savedProduct) {
-        return res.status(404).json({
-          error: 'Saved wishlist product not found'
-        });
-      }
-
-      res.json(savedProduct);
-    } catch (error) {
-      console.error('Update caption error:', error.message);
-      res.status(500).json({ error: 'Could not update caption' });
+    if (!mongoose.isValidObjectId(id)) {
+      return res.status(400).json({ error: 'Invalid product ID' });
     }
-  });
+
+    if (typeof caption !== 'string') {
+      return res.status(400).json({ error: 'Caption must be text' });
+    }
+
+    const savedProduct = await UserProduct.findOneAndUpdate(
+      {
+        _id: id,
+        user: req.user._id,
+        list: { $in: ['shelf', 'wishlist'] }
+      },
+      {
+        $set: { caption: caption.trim() }
+      },
+      {
+        new: true,
+        runValidators: true
+      }
+    );
+
+    if (!savedProduct) {
+      return res.status(404).json({
+        error: 'Saved product not found'
+      });
+    }
+
+    res.json(savedProduct);
+  } catch (error) {
+    console.error('Update caption error:', error.message);
+    res.status(500).json({ error: 'Could not update caption' });
+  }
+});
 
   // Remove a saved product
   // Example: DELETE /api/me/products/:id
