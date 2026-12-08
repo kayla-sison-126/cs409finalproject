@@ -304,3 +304,34 @@
 .wishlist-added-info p {
   margin: 5px 0 0;
 }
+
+
+.results-caption {
+  margin-top: 14px;
+  text-align: left;
+}
+
+.results-caption label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.results-caption textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px;
+  border: 1px solid #d8c8bd;
+  border-radius: 7px;
+  background: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  resize: vertical;
+}
+
+.results-caption p {
+  margin: 4px 0 0;
+  text-align: right;
+  font-size: 11px;
+}
