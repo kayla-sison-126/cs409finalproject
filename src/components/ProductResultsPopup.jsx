@@ -1,92 +1,7 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { api } from "../api";
 import "../styles/ProductResultsPopup.css";
-
-// Temporary sample products for the frontend.
-// These can later be replaced with products from your API.
-const SAMPLE_PRODUCTS = [
-  {
-    id: 1,
-    name: "Stila Stay All Day Waterproof Liquid Eye Liner",
-    brand: "Stila",
-    type: "Eyeliner",
-    category: "Liquid",
-    tags: ["Vegan", "cruelty free", "water free"],
-    shades: ["Intense Black (Jet Black)", "Dark Brown", "Midnight Blue"]
-  },
-  {
-    id: 2,
-    name: "Maybelline Fit Me Matte + Poreless Foundation",
-    brand: "Maybelline",
-    type: "Foundation",
-    category: "Liquid",
-    tags: ["Vegan", "oil free"],
-    shades: ["Fair Ivory", "Classic Ivory", "Natural Beige", "Warm Honey"]
-  },
-  {
-    id: 3,
-    name: "Rare Beauty Soft Pinch Liquid Blush",
-    brand: "Rare Beauty",
-    type: "Blush",
-    category: "Liquid",
-    tags: ["Vegan", "cruelty free"],
-    shades: ["Happy", "Hope", "Joy", "Bliss"]
-  },
-  {
-    id: 4,
-    name: "NYX Slim Lip Pencil",
-    brand: "NYX",
-    type: "Lip Liner",
-    category: "Pencil",
-    tags: ["Vegan", "cruelty free"],
-    shades: ["Nude Pink", "Natural", "Espresso", "Mauve"]
-  },
-  {
-    id: 5,
-    name: "e.l.f. Halo Glow Highlight Beauty Wand",
-    brand: "e.l.f.",
-    type: "Highlighter",
-    category: "Liquid",
-    tags: ["Vegan", "cruelty free"],
-    shades: ["Champagne Campaign", "Rose Quartz", "Liquid Gold"]
-  },
-  {
-    id: 6,
-    name: "Fenty Beauty Gloss Bomb",
-    brand: "Fenty Beauty",
-    type: "Lipstick",
-    category: "Lip gloss",
-    tags: ["Vegan", "cruelty free"],
-    shades: ["Fenty Glow", "Fu$$y", "Hot Chocolit"]
-  },
-  {
-    id: 7,
-    name: "Milani Baked Blush",
-    brand: "Milani",
-    type: "Blush",
-    category: "Powder",
-    tags: ["cruelty free"],
-    shades: ["Luminoso", "Dolce Pink", "Berry Amore"]
-  },
-  {
-    id: 8,
-    name: "NYX Epic Ink Waterproof Liquid Eyeliner",
-    brand: "NYX",
-    type: "Eyeliner",
-    category: "Liquid",
-    tags: ["Vegan", "cruelty free"],
-    shades: ["Black", "Brown"]
-  },
-  {
-    id: 9,
-    name: "Too Faced Better Than Sex Mascara",
-    brand: "Too Faced",
-    type: "Mascara",
-    category: "Liquid",
-    tags: ["cruelty free"],
-    shades: ["Black", "Chocolate"]
-  }
-];
 
 function ProductResultsPopup({
   filters,
@@ -95,76 +10,134 @@ function ProductResultsPopup({
   onComplete,
   destination = "wishlist"
 }) {
+  const [matchingProducts, setMatchingProducts] = useState([]);
   const [selectedProducts, setSelectedProducts] = useState([]);
   const [selectedShades, setSelectedShades] = useState({});
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [saveError, setSaveError] = useState("");
+  const [saving, setSaving] = useState(false);
 
-  // Match products against the filters selected in the previous screens.
-  // Multiple selections within a filter group use OR logic.
-  // Different filter groups use AND logic.
-  const matchingProducts = SAMPLE_PRODUCTS.filter((product) => {
-    const matchesType =
-      filters.productTypes.length === 0 ||
-      filters.productTypes.includes(product.type);
+  // Retrieve real products using the selected filters.
+  useEffect(() => {
+    async function loadProducts() {
+      setLoading(true);
+      setError("");
 
-    const matchesCategory =
-      filters.productCategories.length === 0 ||
-      filters.productCategories.includes("Any") ||
-      filters.productCategories.includes(product.category);
+      try {
+        const params = new URLSearchParams();
 
-    const matchesTags =
-      filters.productTags.length === 0 ||
-      filters.productTags.includes("Any") ||
-      filters.productTags.some((tag) => product.tags.includes(tag));
+        if (filters.productTypes.length > 0) {
+          params.set("types", filters.productTypes.join(","));
+        }
 
-    return matchesType && matchesCategory && matchesTags;
-  });
+        if (
+          filters.productCategories.length > 0 &&
+          !filters.productCategories.includes("Any")
+        ) {
+          params.set("categories", filters.productCategories.join(","));
+        }
 
+        if (
+          filters.productTags.length > 0 &&
+          !filters.productTags.includes("Any")
+        ) {
+          params.set("tags", filters.productTags.join(","));
+        }
+
+        const query = params.toString();
+        const path = query ? `/products?${query}` : "/products";
+
+        const products = await api(path);
+
+        setMatchingProducts(products);
+      } catch (error) {
+        console.error("Could not load products:", error);
+        setError("Could not load products. Please try again.");
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    loadProducts();
+  }, [
+    filters.productTypes,
+    filters.productCategories,
+    filters.productTags
+  ]);
+
+  // Select or deselect a product.
   const handleToggleProduct = (product) => {
+    const productId = product.apiProductId;
+
     const alreadySelected = selectedProducts.some(
-      (selected) => selected.id === product.id
+      (selected) => selected.apiProductId === productId
     );
 
     if (alreadySelected) {
       setSelectedProducts((previous) =>
-        previous.filter((selected) => selected.id !== product.id)
+        previous.filter(
+          (selected) => selected.apiProductId !== productId
+        )
       );
 
       setSelectedShades((previous) => {
         const updated = { ...previous };
-        delete updated[product.id];
+        delete updated[productId];
         return updated;
       });
     } else {
       setSelectedProducts((previous) => [...previous, product]);
 
-      // Start with the first available shade.
+      // Automatically select the first available shade.
       setSelectedShades((previous) => ({
         ...previous,
-        [product.id]: product.shades[0]
+        [productId]: product.shades.length > 0 ? 0 : ""
       }));
     }
   };
 
-  const handleShadeChange = (productId, shade) => {
+  // Change the selected shade.
+  const handleShadeChange = (productId, shadeIndex) => {
     setSelectedShades((previous) => ({
       ...previous,
-      [productId]: shade
+      [productId]: shadeIndex
     }));
   };
 
-  const handleAddSelections = () => {
-    const productsToAdd = selectedProducts.map((product) => ({
-      ...product,
-      selectedShade: selectedShades[product.id]
-    }));
+  // Send selected products to the parent component to save.
+  const handleAddSelections = async () => {
+    setSaving(true);
+    setSaveError("");
 
-    onComplete({
-      filters,
-      products: productsToAdd,
-      destination
-    });
+    try {
+      const productsToAdd = selectedProducts.map((product) => {
+        const shadeIndex = selectedShades[product.apiProductId];
 
-    onClose();
+        const selectedShade =
+          shadeIndex !== "" && product.shades[Number(shadeIndex)]
+            ? product.shades[Number(shadeIndex)]
+            : {};
+
+        return {
+          ...product,
+          selectedShade
+        };
+      });
+
+      await onComplete({
+        filters,
+        products: productsToAdd,
+        destination
+      });
+
+      onClose();
+    } catch (error) {
+      console.error("Could not save selected products:", error);
+      setSaveError(error.message || "Could not save products. Please try again.");
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (
@@ -175,6 +148,7 @@ function ProductResultsPopup({
           type="button"
           onClick={onClose}
           aria-label="Close popup"
+          disabled={saving}
         >
           ×
         </button>
@@ -187,7 +161,15 @@ function ProductResultsPopup({
         </div>
 
         <div className="results-content">
-          {matchingProducts.length === 0 ? (
+          {loading ? (
+            <div className="results-empty">
+              <p>Loading products...</p>
+            </div>
+          ) : error ? (
+            <div className="results-empty">
+              <p>{error}</p>
+            </div>
+          ) : matchingProducts.length === 0 ? (
             <div className="results-empty">
               <h3>No matching products found</h3>
               <p>
@@ -201,33 +183,26 @@ function ProductResultsPopup({
             <div className="results-grid">
               {matchingProducts.map((product) => {
                 const isSelected = selectedProducts.some(
-                  (selected) => selected.id === product.id
+                  (selected) =>
+                    selected.apiProductId === product.apiProductId
                 );
 
                 return (
                   <div
                     className={`results-card ${isSelected ? "selected" : ""}`}
-                    key={product.id}
+                    key={product.apiProductId}
                   >
                     <div className="results-image">
-                      <div
-                        className="results-image-placeholder"
-                        aria-label="Product image placeholder"
-                      >
-                        <svg
-                          viewBox="0 0 100 100"
-                          width="85"
-                          height="85"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="5"
-                          aria-hidden="true"
-                        >
-                          <rect x="12" y="15" width="76" height="70" rx="8" />
-                          <circle cx="68" cy="35" r="9" />
-                          <path d="M15 72 L42 45 L83 82" />
-                        </svg>
-                      </div>
+                      {product.image ? (
+                        <img
+                          src={product.image}
+                          alt={product.name}
+                        />
+                      ) : (
+                        <div className="results-image-placeholder">
+                          <span>No image available</span>
+                        </div>
+                      )}
 
                       <button
                         type="button"
@@ -254,20 +229,27 @@ function ProductResultsPopup({
                       </p>
 
                       {isSelected && (
-                        <select
-                          className="results-shade-select"
-                          value={selectedShades[product.id] || ""}
-                          onChange={(event) =>
-                            handleShadeChange(product.id, event.target.value)
-                          }
-                          aria-label={`Choose shade for ${product.name}`}
-                        >
-                          {product.shades.map((shade) => (
-                            <option key={shade} value={shade}>
-                              {shade}
-                            </option>
-                          ))}
-                        </select>
+                        product.shades.length > 0 ? (
+                          <select
+                            className="results-shade-select"
+                            value={selectedShades[product.apiProductId] ?? 0}
+                            onChange={(event) =>
+                              handleShadeChange(
+                                product.apiProductId,
+                                event.target.value
+                              )
+                            }
+                            aria-label={`Choose shade for ${product.name}`}
+                          >
+                            {product.shades.map((shade, index) => (
+                              <option key={index} value={index}>
+                                {shade.name}
+                              </option>
+                            ))}
+                          </select>
+                        ) : (
+                          <p>No shades listed</p>
+                        )
                       )}
                     </div>
                   </div>
@@ -282,6 +264,7 @@ function ProductResultsPopup({
             type="button"
             className="results-back"
             onClick={onBack}
+            disabled={saving}
           >
             ← back to filters
           </button>
@@ -294,11 +277,15 @@ function ProductResultsPopup({
             type="button"
             className="results-add"
             onClick={handleAddSelections}
-            disabled={selectedProducts.length === 0}
+            disabled={selectedProducts.length === 0 || saving}
           >
-            add selections to {destination} ✓
+            {saving
+              ? "saving..."
+              : `add selections to ${destination} ✓`}
           </button>
         </div>
+
+        {saveError && <p className="results-error">{saveError}</p>}
       </div>
     </div>
   );
