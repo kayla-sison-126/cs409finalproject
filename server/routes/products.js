@@ -2,6 +2,7 @@
 let productsCache = null;
 
 module.exports = function (router) {
+
     // Get products from the Makeup API and cache the full list
     async function getProducts() {
         if (productsCache) {
@@ -22,7 +23,15 @@ module.exports = function (router) {
         return productsCache;
     }
 
-    // Convert comma-separated query values into lowercase arrays
+    // Normalize filter values so spaces and hyphens match underscores
+    function normalize(value) {
+        return (value || '')
+            .trim()
+            .toLowerCase()
+            .replace(/[\s-]+/g, '_');
+    }
+
+    // Convert comma-separated query values into arrays
     function getFilterValues(value) {
         if (!value) {
             return [];
@@ -30,11 +39,11 @@ module.exports = function (router) {
 
         return value
             .split(',')
-            .map(value => value.trim().toLowerCase())
-            .filter(value => value !== '');
+            .map(value => normalize(value))
+            .filter(value => value !== '' && value !== 'any');
     }
 
-    // GET /api/products?types=lipstick,blush&categories=powder&tags=Vegan
+    // GET /api/products?types=lipstick,blush&categories=powder&tags=vegan
     router.get('/products', async function (req, res) {
         try {
             let products = await getProducts();
@@ -46,41 +55,51 @@ module.exports = function (router) {
             // Filter by product type
             if (types.length > 0) {
                 products = products.filter(product =>
-                    types.includes((product.product_type || '').toLowerCase())
+                    types.includes(normalize(product.product_type))
                 );
             }
 
             // Filter by category
             if (categories.length > 0) {
                 products = products.filter(product =>
-                    categories.includes((product.category || '').toLowerCase())
+                    categories.includes(normalize(product.category))
                 );
             }
 
-            // Filter by tags (product must have every requested tag)
+            // Filter by tags (match ANY selected tag)
             if (tags.length > 0) {
                 products = products.filter(product => {
                     const productTags = (product.tag_list || [])
-                        .map(tag => tag.toLowerCase());
+                        .map(tag => normalize(tag));
 
-                    return tags.every(tag => productTags.includes(tag));
+                    return tags.some(tag => productTags.includes(tag));
                 });
             }
 
-            // Return the product structure specified in API.md
+            // Return product information needed by the frontend
             const results = products.map(product => ({
                 apiProductId: product.id,
                 name: product.name,
                 brand: product.brand,
                 image: product.image_link,
                 productType: product.product_type,
-                category: product.category
+                category: product.category,
+
+                tags: product.tag_list || [],
+
+                shades: (product.product_colors || []).map(color => ({
+                    name: color.colour_name || color.hex_value || 'Unnamed shade',
+                    hex: color.hex_value || ''
+                }))
             }));
 
             res.json(results);
+
         } catch (error) {
             console.error('Product API error:', error.message);
-            res.status(500).json({ error: 'Could not retrieve products' });
+            res.status(500).json({
+                error: 'Could not retrieve products'
+            });
         }
     });
 };

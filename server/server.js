@@ -6,7 +6,7 @@ var express = require('express'),
 
 var app = express();
 const path = require('path');
-require('dotenv').config({ path: path.join(__dirname, '.env') });
+require('dotenv').config({ path: path.join(__dirname, '..', '.env') });
 var port = process.env.PORT || 4000;
 
 // console.log('URI:', process.env.MONGO_URI);
