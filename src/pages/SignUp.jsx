@@ -32,7 +32,7 @@ export default function SignUp() {
 
   return (
     <>
-      <div className="login-content" style={{ marginTop: "60px" }}>
+      <div className="login-content" style={{ marginTop: "40px" }}>
         <div>
           <div className="login-header">
             <p id="login-log">sign&nbsp;</p>

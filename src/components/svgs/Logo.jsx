@@ -1,7 +1,7 @@
 export default function Logo () {
   return (
     <svg
-      viewBox="-2 3 290 48"
+      viewBox="-2 -5 290 48"
       xmlns="http://www.w3.org/2000/svg"
       role="img"
       aria-label="Beauty Bucket"
