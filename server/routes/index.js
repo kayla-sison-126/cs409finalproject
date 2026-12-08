@@ -7,6 +7,7 @@ module.exports = function (app, router) {
     require('./users')(router);
     require('./posts')(router);
     require('./products')(router);
+    require('./userProducts')(router);
 
     router.use(function (req, res) {
         res.status(404).json({ error: 'Not found' });
